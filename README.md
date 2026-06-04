@@ -2,126 +2,194 @@
 
 ## Project Overview
 
-ConnectHub is a modern social media platform that allows users to connect, share posts, interact with others, and manage their profiles. The platform provides a seamless user experience with authentication, post creation, profile management, and social interaction features.
+ConnectHub is a social media platform developed using Django, HTML, CSS, JavaScript, and SQLite. The platform allows users to connect with others, create and manage posts, follow users, like and comment on posts, and maintain personalized profiles.
+
+This project was developed as part of the CodeAlpha Internship Program.
+
+---
 
 ## Features
 
 ### User Authentication
 - User Registration
 - User Login
-- Secure Password Authentication
-- Logout Functionality
+- Secure Logout
+- Session Management
 
 ### User Profile
 - Create and Edit Profile
-- Upload Profile Picture
 - View User Information
+- Personalized User Dashboard
 
 ### Social Features
 - Create Posts
 - View Posts Feed
 - Like Posts
 - Comment on Posts
-- Delete Own Posts
+- Follow Other Users
+- View Followers and Following
 
-### Feed System
-- Real-Time Post Display
-- Latest Posts First
-- User-Based Content Display
+### Feed Management
+- Latest Posts Display
+- User Interaction System
+- Responsive Interface
+
+---
 
 ## Technologies Used
 
 ### Frontend
-- HTML
-- CSS
+- HTML5
+- CSS3
 - JavaScript
-- React.js
 
 ### Backend
-- Node.js
-- Express.js
+- Django (Python)
 
 ### Database
-- MongoDB
+- SQLite
 
-### Authentication
-- JWT (JSON Web Token)
+### Version Control
+- Git
+- GitHub
 
-## Installation
+---
+
+## Project Structure
+
+```text
+ConnectHub/
+│
+├── social/
+├── screenshots/
+├── ConnectHub/
+├── manage.py
+├── requirements.txt
+├── README.md
+└── .gitignore
+```
+
+---
+
+## Installation Guide
 
 ### Clone Repository
 
 ```bash
-git clone https://github.com/yourusername/ConnectHub.git
+git clone https://github.com/sandhi-2503/CodeAlpha_ConnectHub.git
 ```
 
-### Navigate to Project
+### Navigate to Project Directory
 
 ```bash
-cd ConnectHub
+cd CodeAlpha_ConnectHub
 ```
 
-### Install Backend Dependencies
+### Create Virtual Environment
 
 ```bash
-cd backend
-npm install
+python -m venv venv
 ```
 
-### Install Frontend Dependencies
+### Activate Virtual Environment
+
+Windows:
 
 ```bash
-cd ../frontend
-npm install
+venv\Scripts\activate
 ```
 
-### Start Backend
+### Install Dependencies
 
 ```bash
-npm start
+pip install -r requirements.txt
 ```
 
-### Start Frontend
+### Run Migrations
 
 ```bash
-npm start
+python manage.py migrate
 ```
 
-## Screenshots
+### Start Server
 
-### Home Page
+```bash
+python manage.py runserver
+```
 
-![Home](screenshots/home.png)
+### Open Browser
 
-### Login Page
+```text
+http://127.0.0.1:8000/
+```
 
-![Login](screenshots/login.png)
+---
 
-### Registration Page
+# Screenshots
 
-![Register](screenshots/register.png)
+## Home Page
 
-### Profile Page
+![Home Page](screenshots/Home-page.png)
 
-![Profile](screenshots/profile.png)
+---
 
-### Feed Page
+## Login Page
 
-![Feed](screenshots/feed.png)
+![Login Page](screenshots/Login-page.png)
+
+---
+
+## Registration Page
+
+![Register Page](screenshots/Register-Page.png)
+
+---
+
+## Profile Page
+
+![Profile Page](screenshots/Profile%20page.png)
+
+---
+
+## Follow Users Page
+
+![Follow Page](screenshots/follow%20page.png)
+
+---
+
+## Likes and Comments
+
+![Likes and Comments](screenshots/Likes%20%26%20cmt.png)
+
+---
 
 ## Future Enhancements
 
-- Real-Time Chat
-- Friend Requests
-- Notifications
-- Story Feature
+- Real-Time Chat System
+- Notifications Feature
+- Story Sharing
 - Dark Mode
-- Video Upload Support
+- Media Upload Support
+- Friend Recommendation System
+
+---
+
+## GitHub Repository
+
+GitHub Link:
+
+https://github.com/sandhi-2503/CodeAlpha_ConnectHub
+
+---
 
 ## Author
 
-Sandhiya S
+**Sandhiya S**
+
+Developed for the CodeAlpha Internship Program.
+
+---
 
 ## License
 
-This project is developed for educational and internship purposes.
+This project is intended for educational and internship purposes.
