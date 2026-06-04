@@ -1,0 +1,15 @@
+{% extends 'social/base.html' %}
+{% block title %}Register{% endblock %}
+
+{% block content %}
+<section class="auth-card">
+    <p class="eyebrow">Start connecting</p>
+    <h2>Create an account</h2>
+    <form action="" method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button class="button block" type="submit">Register</button>
+    </form>
+    <p class="helper-text">Already have an account? <a href="{% url 'login' %}">Log in</a>.</p>
+</section>
+{% endblock %}

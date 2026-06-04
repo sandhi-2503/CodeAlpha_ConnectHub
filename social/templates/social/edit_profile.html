@@ -1,0 +1,15 @@
+{% extends 'social/base.html' %}
+{% block title %}Edit Profile{% endblock %}
+
+{% block content %}
+<section class="form-card">
+    <p class="eyebrow">Account settings</p>
+    <h2>Edit Profile</h2>
+    <form action="" method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{ user_form.as_p }}
+        {{ profile_form.as_p }}
+        <button class="button block" type="submit">Save Changes</button>
+    </form>
+</section>
+{% endblock %}

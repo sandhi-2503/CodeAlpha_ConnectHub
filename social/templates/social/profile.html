@@ -1,0 +1,77 @@
+{% extends 'social/base.html' %}
+{% block title %}{{ visited_user.username }}{% endblock %}
+
+{% block content %}
+<section class="page-title">
+    <p class="eyebrow">Profile</p>
+    <h1>{{ visited_user.username }}</h1>
+</section>
+
+<section class="profile-grid">
+    <article class="card profile-card">
+        <div class="profile-header">
+            {% if profile.profile_image and profile.profile_image.name != 'default/profile_default.png' %}
+                <img class="profile-avatar" src="{{ profile.profile_image.url }}" alt="{{ visited_user.username }}" />
+            {% else %}
+                <div class="profile-avatar profile-fallback">{{ visited_user.username|slice:":1"|upper }}</div>
+            {% endif %}
+            <div>
+                <h2>{{ visited_user.username }}</h2>
+                <p>{{ visited_user.email }}</p>
+                <p>{{ profile.bio|default:'No bio yet.' }}</p>
+                <p class="muted">Joined {{ profile.date_joined|date:'M d, Y' }}</p>
+            </div>
+        </div>
+
+        <div class="profile-stats">
+            <div>
+                <strong>{{ profile.followers_count }}</strong>
+                <span>Followers</span>
+            </div>
+            <div>
+                <strong>{{ profile.following_count }}</strong>
+                <span>Following</span>
+            </div>
+            <div>
+                <strong>{{ posts.count }}</strong>
+                <span>Posts</span>
+            </div>
+        </div>
+
+        <div class="profile-actions">
+            {% if user == visited_user %}
+                <a class="button" href="{% url 'edit_profile' %}">Edit Profile</a>
+            {% else %}
+                <a class="button" href="{% url 'toggle_follow' visited_user.username %}">
+                    {% if is_following %}Connected{% else %}Connect{% endif %}
+                </a>
+            {% endif %}
+        </div>
+    </article>
+
+    <article class="card post-list-card">
+        <h3>{{ visited_user.username }}'s Posts</h3>
+        {% if posts %}
+            {% for post in posts %}
+                <div class="post-small-card">
+                    <div class="post-small-header">
+                        <span class="muted">{{ post.created_at|date:'M d, Y H:i' }}</span>
+                        {% if user == post.user %}
+                            <div>
+                                <a class="small-button" href="{% url 'edit_post' post.id %}">Edit</a>
+                                <a class="small-button danger" href="{% url 'delete_post' post.id %}">Delete</a>
+                            </div>
+                        {% endif %}
+                    </div>
+                    <p>{{ post.content }}</p>
+                    {% if post.image %}
+                        <img class="post-thumb" src="{{ post.image.url }}" alt="Post image" />
+                    {% endif %}
+                </div>
+            {% endfor %}
+        {% else %}
+            <p class="empty-state">No posts yet.</p>
+        {% endif %}
+    </article>
+</section>
+{% endblock %}

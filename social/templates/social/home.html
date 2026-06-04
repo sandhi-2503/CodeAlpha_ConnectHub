@@ -1,0 +1,137 @@
+{% extends 'social/base.html' %}
+{% block title %}Home{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+    <div>
+        <p class="eyebrow">Community dashboard</p>
+        <h1>Stay close to the conversations that matter.</h1>
+        <p>Discover updates, share posts, and keep your network moving in one clean workspace.</p>
+    </div>
+    {% if user.is_authenticated %}
+        <a class="button hero-action" href="{% url 'create_post' %}">Create Post</a>
+    {% else %}
+        <a class="button hero-action" href="{% url 'register' %}">Join ConnectHub</a>
+    {% endif %}
+</section>
+
+<div class="dashboard-grid">
+    <article class="card stat-card">
+        <span class="stat-label">Members</span>
+        <h3>Total Users</h3>
+        <p>{{ stats.total_users }}</p>
+    </article>
+    <article class="card stat-card">
+        <span class="stat-label">Stories</span>
+        <h3>Total Posts</h3>
+        <p>{{ stats.total_posts }}</p>
+    </article>
+    <article class="card stat-card">
+        <span class="stat-label">Replies</span>
+        <h3>Comments on Your Posts</h3>
+        <p>{{ stats.total_comments }}</p>
+    </article>
+    <article class="card stat-card">
+        <span class="stat-label">Reactions</span>
+        <h3>Likes on Your Posts</h3>
+        <p>{{ stats.total_likes }}</p>
+    </article>
+</div>
+
+<section class="feed">
+    <div class="section-heading">
+        <div>
+            <p class="eyebrow">Live feed</p>
+            <h2>Latest posts</h2>
+        </div>
+    </div>
+    {% if posts %}
+        {% for post in posts %}
+            <article class="card post-card">
+                <header class="post-header">
+                    <div class="author-meta">
+                        {% if post.user.profile.profile_image and post.user.profile.profile_image.name != 'default/profile_default.png' %}
+                            <img class="avatar" src="{{ post.user.profile.profile_image.url }}" alt="{{ post.user.username }} profile" />
+                        {% else %}
+                            <div class="avatar avatar-fallback">{{ post.user.username|slice:":1"|upper }}</div>
+                        {% endif %}
+                        <div>
+                            <a href="{% url 'profile' post.user.username %}" class="author-name">{{ post.user.username }}</a>
+                            <span class="post-time">{{ post.created_at|date:'M d, Y H:i' }}</span>
+                        </div>
+                    </div>
+                    {% if request.user == post.user %}
+                        <div class="post-actions">
+                            <a class="small-button" href="{% url 'edit_post' post.id %}">Edit</a>
+                            <a class="small-button danger" href="{% url 'delete_post' post.id %}">Delete</a>
+                        </div>
+                    {% else %}
+                        <div class="post-actions">
+                            <a class="small-button connect-button" href="{% url 'toggle_follow' post.user.username %}">
+                                {% if post.is_followed_by_current_user %}
+                                    Connected
+                                {% else %}
+                                    Connect
+                                {% endif %}
+                            </a>
+                        </div>
+                    {% endif %}
+                </header>
+
+                <div class="post-content">
+                    <p>{{ post.content }}</p>
+                    {% if post.image %}
+                        <img class="post-image" src="{{ post.image.url }}" alt="Post image" />
+                    {% endif %}
+                </div>
+
+                <footer class="post-footer">
+                    {% if request.user == post.user %}
+                        <div class="post-stats">
+                            <span>{{ post.like_count }} Likes</span>
+                            <span>{{ post.comment_count }} Comments</span>
+                        </div>
+                    {% else %}
+                        <div class="post-stats private-stats">
+                            <span>Engagement totals are private to {{ post.user.username }}</span>
+                        </div>
+                    {% endif %}
+                    <div class="action-buttons">
+                        <a class="button" href="{% url 'toggle_like' post.id %}">
+                            {% if post.is_liked_by_current_user %}
+                                Unlike
+                            {% else %}
+                                Like
+                            {% endif %}
+                        </a>
+                        <a class="button" href="#comment-form-{{ post.id }}">Comment</a>
+                    </div>
+                </footer>
+
+                <section class="comments-section">
+                    {% for comment in post.comments.all %}
+                        <div class="comment-card">
+                            <strong>{{ comment.user.username }}</strong>
+                            <span class="comment-time">{{ comment.created_at|date:'M d, Y H:i' }}</span>
+                            <p>{{ comment.text }}</p>
+                            {% if comment.user == user %}
+                                <a class="small-button danger" href="{% url 'delete_comment' comment.id %}">Delete</a>
+                            {% endif %}
+                        </div>
+                    {% empty %}
+                        <p class="comment-empty">No comments yet.</p>
+                    {% endfor %}
+                </section>
+
+                <form id="comment-form-{{ post.id }}" class="comment-form" action="{% url 'add_comment' post.id %}" method="post">
+                    {% csrf_token %}
+                    {{ comment_form.text }}
+                    <button class="button" type="submit">Add Comment</button>
+                </form>
+            </article>
+        {% endfor %}
+    {% else %}
+        <p class="empty-state">No posts yet. Share your first story.</p>
+    {% endif %}
+</section>
+{% endblock %}

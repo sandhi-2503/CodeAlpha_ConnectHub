@@ -1,0 +1,14 @@
+{% extends 'social/base.html' %}
+{% block title %}Create Post{% endblock %}
+
+{% block content %}
+<section class="form-card">
+    <p class="eyebrow">Share an update</p>
+    <h2>Create New Post</h2>
+    <form action="" method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button class="button block" type="submit">Publish</button>
+    </form>
+</section>
+{% endblock %}
